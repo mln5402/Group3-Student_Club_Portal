@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Billing Details | Student Club Portal</title>
+        <link href="vendor/bootstrap.min.css" rel="stylesheet">
+        <link href="styles.css" rel="stylesheet">
+    </head>
+    <body>
+        <nav class="navbar navbar-expand-xl navbar-dark portal-nav">
+            <div class="container">
+                <a class="navbar-brand fw-bold" href="index.html">Student <span>Club Portal</span></a>
+                <button
+                    class="navbar-toggler"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#navMenu"
+                    aria-controls="navMenu"
+                    aria-expanded="false"
+                    aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navMenu">
+                    <ul class="navbar-nav ms-auto gap-xl-1">
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="signup.html">Member Sign Up</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="products.html">Product Management</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="cart.html">Shopping Cart</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="finalization.html">Finalize Order</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" aria-current="page" href="billing.html">Billing</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="returns.html">Returns</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="approval.html">Review Returns</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+        <main class="container py-5">
+            <section class="portal-card checkout-card">
+                <span class="eyebrow">Student Club Portal</span>
+                <h1>Billing Details</h1>
+                <p class="text-soft">Enter billing information and review your finalized order. This is a simulation; no payment is processed.</p>
+                <form id="billingForm">
+                    <h2>Customer Information</h2>
+                    <div class="mb-3">
+                        <label class="form-label" for="billingName">Full Name</label>
+                        <input class="form-control" id="billingName" type="text" required maxlength="80">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="billingAddress">Billing Address</label>
+                        <input class="form-control" id="billingAddress" type="text" required maxlength="250">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="billingCity">City</label>
+                        <input class="form-control" id="billingCity" type="text" required maxlength="120">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="billingState">State (2 letters)</label>
+                        <input class="form-control" id="billingState" type="text" required pattern="[A-Za-z]{2}" maxlength="2">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="billingZip">ZIP Code</label>
+                        <input
+                            class="form-control"
+                            id="billingZip"
+                            type="text"
+                            required
+                            pattern="[0-9]{5}(-[0-9]{4})?"
+                            maxlength="10"
+                            inputmode="numeric">
+                    </div>
+                    <h2>Payment Information</h2>
+                    <p class="text-soft">Demo only. Use the displayed fictional values; they are not sent to the server or stored.</p>
+                    <div class="mb-3">
+                        <label class="form-label" for="cardNumber">Credit Card Number (demo)</label>
+                        <input
+                            class="form-control"
+                            id="cardNumber"
+                            type="text"
+                            required
+                            pattern="4242424242424242"
+                            placeholder="4242424242424242"
+                            maxlength="16"
+                            autocomplete="off"
+                            inputmode="numeric">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="expirationDate">Expiration Date (demo)</label>
+                        <input
+                            class="form-control"
+                            id="expirationDate"
+                            type="text"
+                            required
+                            pattern="12/30"
+                            placeholder="12/30"
+                            maxlength="5"
+                            autocomplete="off">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="securityCode">Security Code (demo)</label>
+                        <input
+                            class="form-control"
+                            id="securityCode"
+                            type="text"
+                            required
+                            pattern="123"
+                            placeholder="123"
+                            maxlength="3"
+                            autocomplete="off"
+                            inputmode="numeric">
+                    </div>
+                    <h2>Order Summary</h2>
+                    <div id="billingOrderSummary" class="order-summary mb-3"></div>
+                    <button class="btn btn-primary" type="submit">Submit Billing Details</button>
+                </form>
+                <div id="billingMessage" class="alert d-none" role="status" aria-live="polite"></div>
+            </section>
+        </main>
+        <footer class="site-footer">Student Club Portal • Group 3</footer>
+        <script src="vendor/jquery.min.js"></script>
+        <script src="vendor/bootstrap.bundle.min.js"></script>
+        <script src="js/shared.js"></script>
+        <script src="js/billing.js"></script>
+    </body>
+</html>

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Review Returns | Student Club Portal</title>
+        <link href="vendor/bootstrap.min.css" rel="stylesheet">
+        <link href="styles.css" rel="stylesheet">
+    </head>
+    <body>
+        <nav class="navbar navbar-expand-xl navbar-dark portal-nav">
+            <div class="container">
+                <a class="navbar-brand fw-bold" href="index.html">Student <span>Club Portal</span></a>
+                <button
+                    class="navbar-toggler"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#navMenu"
+                    aria-controls="navMenu"
+                    aria-expanded="false"
+                    aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navMenu">
+                    <ul class="navbar-nav ms-auto gap-xl-1">
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="signup.html">Member Sign Up</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="products.html">Product Management</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="cart.html">Shopping Cart</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="finalization.html">Finalize Order</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="billing.html">Billing</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="returns.html">Returns</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" aria-current="page" href="approval.html">Review Returns</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+        <main class="container py-5">
+            <section class="portal-card checkout-card">
+                <span class="eyebrow">Student Club Portal</span>
+                <h1>Review Returns</h1>
+                <p class="text-soft">Review pending requests and approve or reject them. Decisions are saved by the API.</p>
+                <div id="approvalRoot"></div>
+            </section>
+        </main>
+        <footer class="site-footer">Student Club Portal • Group 3</footer>
+        <script src="vendor/jquery.min.js"></script>
+        <script src="vendor/bootstrap.bundle.min.js"></script>
+        <script src="js/shared.js"></script>
+        <script src="vendor/react.production.min.js"></script>
+        <script src="vendor/react-dom.production.min.js"></script>
+        <script src="js/approval.js"></script>
+    </body>
+</html>

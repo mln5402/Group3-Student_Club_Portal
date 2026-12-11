@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Order Finalization | Student Club Portal</title>
+        <link href="vendor/bootstrap.min.css" rel="stylesheet">
+        <link href="styles.css" rel="stylesheet">
+    </head>
+    <body>
+        <nav class="navbar navbar-expand-xl navbar-dark portal-nav">
+            <div class="container">
+                <a class="navbar-brand fw-bold" href="index.html">Student <span>Club Portal</span></a>
+                <button
+                    class="navbar-toggler"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#navMenu"
+                    aria-controls="navMenu"
+                    aria-expanded="false"
+                    aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navMenu">
+                    <ul class="navbar-nav ms-auto gap-xl-1">
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="signup.html">Member Sign Up</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="products.html">Product Management</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="cart.html">Shopping Cart</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" aria-current="page" href="finalization.html">Finalize Order</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="billing.html">Billing</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="returns.html">Returns</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="approval.html">Review Returns</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+        <main class="container py-5">
+            <section class="portal-card checkout-card">
+                <span class="eyebrow">Student Club Portal</span>
+                <h1>Order Finalization</h1>
+                <p class="text-soft">Enter your information and choose how to receive your club merchandise.</p>
+                <div id="finalizationSummary" class="order-summary mb-3"></div>
+                <form id="finalizationForm">
+                    <h2>Contact Information</h2>
+                    <div class="mb-3">
+                        <label class="form-label" for="fullName">Full Name</label>
+                        <input class="form-control" id="fullName" type="text" required maxlength="80">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="email">Email</label>
+                        <input class="form-control" id="email" type="email" required maxlength="120">
+                    </div>
+                    <h2>Fulfillment Options</h2>
+                    <div class="mb-3">
+                        <label class="form-label" for="fulfillmentMethod">Fulfillment Method</label>
+                        <select class="form-select" id="fulfillmentMethod" required>
+                            <option value="">Select an option</option>
+                            <option value="pickup">Campus Pickup</option>
+                            <option value="shipping">Shipping</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="preferredLocation">Pickup Location or Shipping Address</label>
+                        <input class="form-control" id="preferredLocation" type="text" required maxlength="250">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="deliverySpeed">Delivery Preference</label>
+                        <select class="form-select" id="deliverySpeed" required>
+                            <option value="">Select an option</option>
+                            <option value="standard">Standard</option>
+                            <option value="express">Express</option>
+                        </select>
+                    </div>
+                    <h2>Additional Preferences</h2>
+                    <div class="mb-3">
+                        <label class="form-label" for="notes">Order Notes</label>
+                        <textarea class="form-control" id="notes" rows="3" maxlength="1000"></textarea>
+                    </div>
+                    <div class="form-check mb-3">
+                        <input type="checkbox" class="form-check-input" id="confirmation" required>
+                        <label for="confirmation" class="form-check-label">I confirm that my order information is correct.</label>
+                    </div>
+                    <button class="btn btn-primary" type="submit">Finalize Order</button>
+                </form>
+                <div id="finalizationMessage" class="alert d-none" role="status" aria-live="polite"></div>
+                <a class="btn btn-outline-light mt-3 d-none" id="goBilling" href="billing.html">Continue to Billing</a>
+            </section>
+        </main>
+        <footer class="site-footer">Student Club Portal • Group 3</footer>
+        <script src="vendor/jquery.min.js"></script>
+        <script src="vendor/bootstrap.bundle.min.js"></script>
+        <script src="js/shared.js"></script>
+        <script src="js/finalization.js"></script>
+    </body>
+</html>

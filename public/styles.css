@@ -1,0 +1,360 @@
+/* Student Club Portal */
+
+:root {
+    --bg: #090e1b;
+    --panel: #131c2e;
+    --panel-light: #1c2840;
+    --text: #eef4ff;
+    --muted: #aebbd0;
+    --accent: #3679ef;
+    --border: #344461;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    color: var(--text);
+    background: radial-gradient(circle at 85% 8%, #203253 0, transparent 35%),
+              linear-gradient(135deg, #080d17 0%, #121b2b 54%, #182640 100%);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.portal-nav {
+    background: linear-gradient(90deg, #080e1d, #15234c);
+    border-bottom: 1px solid #3a4a76;
+    box-shadow: 0 6px 26px #0004;
+}
+
+.navbar-brand {
+    letter-spacing: .2px;
+}
+
+.navbar-brand span {
+    color: #74a6ff;
+}
+
+.portal-nav .nav-link {
+    color: #c8d4e8;
+    border-radius: 9px;
+    padding: .65rem .85rem !important;
+}
+
+.portal-nav .nav-link:hover, .portal-nav .nav-link.active {
+    background: #2f65cc;
+    color: white;
+}
+
+h1, h2, h3 {
+    letter-spacing: -.025em;
+}
+
+h1 {
+    font-size: clamp(1.85rem, 3.5vw, 2.8rem);
+    font-weight: 750;
+}
+
+h2 {
+    font-weight: 700;
+}
+
+.text-soft {
+    color: var(--muted);
+}
+
+.eyebrow {
+    color: #8fb7ff;
+    font-size: .8rem;
+    letter-spacing: .11em;
+    text-transform: uppercase;
+    font-weight: 700;
+}
+
+.hero {
+    padding: clamp(2rem, 6vw, 4.5rem);
+    border: 1px solid #3b5181;
+    border-radius: 24px;
+    background: linear-gradient(125deg, #162950, #111829 70%);
+    box-shadow: 0 22px 50px #0005;
+}
+
+.hero h1 {
+    max-width: 750px;
+}
+
+.section-heading {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 22px;
+}
+
+.section-heading.compact {
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.portal-card, .stat-card {
+    background: linear-gradient(145deg, #172237, #111827);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 24px;
+    box-shadow: 0 12px 26px #0003;
+}
+
+.portal-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.portal-card > .btn {
+    align-self: flex-start;
+}
+
+.portal-card h3 {
+    font-size: 1.22rem;
+    font-weight: 700;
+}
+
+.club-icon {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    margin-bottom: 18px;
+    border-radius: 13px;
+    background: #2757b1;
+    font-size: 1.4rem;
+}
+
+.stat-number {
+    color: #8db7ff;
+    font-weight: 800;
+    font-size: 2.1rem;
+}
+
+.btn {
+    border-radius: 9px;
+    font-weight: 650;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #376dea, #2755c2);
+    border-color: #4c83ef;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #538bff, #376dea);
+    border-color: #75a0ff;
+}
+
+.btn-outline-light {
+    border-color: #7890b0;
+    color: #e8f0ff;
+}
+
+.btn-outline-light:hover {
+    color: #0e1727;
+}
+
+.btn-sm {
+    padding: .4rem .65rem;
+}
+
+.form-label {
+    color: #dce8fc;
+    font-weight: 600;
+    font-size: .91rem;
+}
+
+.form-control, .form-select {
+    color: white;
+    background-color: var(--panel-light);
+    border: 1px solid #435778;
+    border-radius: 9px;
+    padding: .68rem .85rem;
+}
+
+.form-control::placeholder {
+    color: #a1b0c6;
+    opacity: 1;
+}
+
+.form-control:focus, .form-select:focus {
+    color: white;
+    background: #223252;
+    border-color: #77a4ff;
+    box-shadow: 0 0 0 .19rem #3774ff33;
+}
+
+.form-control[readonly] {
+    background: #263043;
+    color: #c3d6f4;
+}
+
+.form-select option {
+    background-color: #18233a;
+    color: white;
+}
+
+.portal-table {
+    --bs-table-bg: transparent;
+    --bs-table-color: #eaf2ff;
+    --bs-table-border-color: #30425f;
+    margin-bottom: 0;
+    font-size: .9rem;
+}
+
+.portal-table thead th {
+    background-color: #254db8;
+    color: white;
+    font-size: .79rem;
+    white-space: nowrap;
+    border-bottom: none;
+}
+
+.portal-table thead th:first-child {
+    border-top-left-radius: 8px;
+}
+
+.portal-table thead th:last-child {
+    border-top-right-radius: 8px;
+}
+
+.portal-table tbody td {
+    vertical-align: middle;
+    padding: .8rem .55rem;
+}
+
+.portal-table .btn {
+    white-space: nowrap;
+}
+
+.product-tile {
+    height: 100%;
+    background: #1c2a43;
+    border: 1px solid #425777;
+    border-radius: 12px;
+    padding: 16px;
+}
+
+.product-tile h3 {
+    font-size: 1.07rem;
+}
+
+.product-tile .price {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: #9cbeff;
+}
+
+.product-tile .small {
+    color: #c6d4e8;
+}
+
+.alert {
+    border-radius: 10px;
+}
+
+.alert-success {
+    color: #d5f6e2;
+    background: #16533a;
+    border-color: #248c62;
+}
+
+.alert-danger {
+    color: #ffe3e3;
+    background: #68272e;
+    border-color: #a44a51;
+}
+
+.alert-warning {
+    color: #fff0c8;
+    background: #655016;
+    border-color: #94762f;
+}
+
+.alert-info {
+    color: #d7eaff;
+    background: #234667;
+    border-color: #35648e;
+}
+
+.site-footer {
+    text-align: center;
+    color: #9daec6;
+    padding: 28px 12px;
+    font-size: .85rem;
+}
+
+@media (max-width: 767px) {
+    .portal-card, .stat-card {
+        padding: 18px;
+    }
+    .hero {
+        border-radius: 17px;
+    }
+    .portal-table {
+        font-size: .82rem;
+    }
+    .portal-nav .nav-link {
+        margin-top: 4px;
+    }
+}
+
+
+
+.storage-status {
+    text-align: center;
+    background: #142e28;
+    color: #b7efcb;
+    font-size: .85rem;
+    padding: 6px;
+}
+
+.storage-status.unavailable {
+    background: #54401c;
+    color: #fff0c8;
+}
+
+.checkout-card {
+    max-width: 920px;
+    margin: 0 auto;
+}
+
+.checkout-card h2 {
+    color: #a9c7ff;
+    font-size: 1.3rem;
+    margin-top: 18px;
+}
+
+.order-summary {
+    background: #1c2840;
+    padding: 18px;
+    border-radius: 12px;
+    border: 1px solid #435778;
+}
+
+.form-check-input {
+    background-color: #253653;
+    border-color: #8db7ff;
+}
+
+.form-select {
+    color-scheme: dark;
+    --bs-form-select-bg-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23dce8fc' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3E%3C/svg%3E");
+}
+
+:focus-visible {
+    outline: 2px solid #9dc0ff;
+    outline-offset: 3px;
+}
+
+.portal-nav .nav-link {
+    font-size: .88rem;
+    padding: .55rem .48rem !important;
+}

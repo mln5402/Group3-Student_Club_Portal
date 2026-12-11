@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Home | Student Club Portal</title>
+        <link href="vendor/bootstrap.min.css" rel="stylesheet">
+        <link href="styles.css" rel="stylesheet">
+    </head>
+    <body>
+        <nav class="navbar navbar-expand-xl navbar-dark portal-nav">
+            <div class="container">
+                <a class="navbar-brand fw-bold" href="index.html">Student <span>Club Portal</span></a>
+                <button
+                    class="navbar-toggler"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#navMenu"
+                    aria-controls="navMenu"
+                    aria-expanded="false"
+                    aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navMenu">
+                    <ul class="navbar-nav ms-auto gap-xl-1">
+                        <li class="nav-item">
+                            <a class="nav-link active" aria-current="page" href="index.html">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="signup.html">Member Sign Up</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="products.html">Product Management</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="cart.html">Shopping Cart</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="finalization.html">Finalize Order</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="billing.html">Billing</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="returns.html">Returns</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="approval.html">Review Returns</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+        <main class="container py-5">
+            <section class="hero mb-4">
+                <span class="eyebrow">Campus connections • Club store</span>
+                <h1 class="display-5 fw-bold mt-3">Welcome to the Student Club Portal</h1>
+                <p class="lead text-soft col-lg-8">Find a club, become a member, manage products, and add club merchandise to your shopping cart—all from one website.</p>
+                <div class="d-flex flex-wrap gap-3 mt-4">
+                    <a class="btn btn-primary btn-lg" href="signup.html">Become a Member</a>
+                    <a class="btn btn-outline-light btn-lg" href="cart.html">Browse Club Products</a>
+                </div>
+            </section>
+            <section class="row g-3 mb-5" aria-label="Portal statistics">
+                <div class="col-md-4">
+                    <div class="stat-card">
+                        <div class="stat-number" id="memberCount">0</div>
+                        <div class="text-soft">Registered Members</div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="stat-card">
+                        <div class="stat-number" id="productCount">0</div>
+                        <div class="text-soft">Store Products</div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="stat-card">
+                        <div class="stat-number" id="cartCount">0</div>
+                        <div class="text-soft">Items in Your Cart</div>
+                    </div>
+                </div>
+            </section>
+            <section>
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">Get involved</span>
+                        <h2>Featured Clubs</h2>
+                    </div>
+                </div>
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <article class="portal-card h-100">
+                            <span class="club-icon">⌘</span>
+                            <h3>Cybersecurity Club</h3>
+                            <p class="text-soft">Learn ethical hacking, compete in CTFs, and get ready for a career in security.</p>
+                            <a class="btn btn-primary mt-auto" href="signup.html?club=Cybersecurity%20Club">Join Club</a>
+                        </article>
+                    </div>
+                    <div class="col-md-4">
+                        <article class="portal-card h-100">
+                            <span class="club-icon">⚽</span>
+                            <h3>Intramural Sports</h3>
+                            <p class="text-soft">Play basketball, soccer, and flag football with other students every week.</p>
+                            <a class="btn btn-primary mt-auto" href="signup.html?club=Intramural%20Sports">Join Club</a>
+                        </article>
+                    </div>
+                    <div class="col-md-4">
+                        <article class="portal-card h-100">
+                            <span class="club-icon">♥</span>
+                            <h3>Community Service</h3>
+                            <p class="text-soft">Volunteer around town and help out with fundraisers and campus events.</p>
+                            <a class="btn btn-primary mt-auto" href="signup.html?club=Community%20Service">Join Club</a>
+                        </article>
+                    </div>
+                </div>
+            </section>
+        </main>
+        <footer class="site-footer">Student Club Portal • Group 3</footer>
+        <script src="vendor/jquery.min.js"></script>
+        <script src="vendor/bootstrap.bundle.min.js"></script>
+        <script src="js/shared.js"></script>
+        <script src="js/home.js"></script>
+    </body>
+</html>

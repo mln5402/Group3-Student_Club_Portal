@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Product Returns | Student Club Portal</title>
+        <link href="vendor/bootstrap.min.css" rel="stylesheet">
+        <link href="styles.css" rel="stylesheet">
+    </head>
+    <body>
+        <nav class="navbar navbar-expand-xl navbar-dark portal-nav">
+            <div class="container">
+                <a class="navbar-brand fw-bold" href="index.html">Student <span>Club Portal</span></a>
+                <button
+                    class="navbar-toggler"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#navMenu"
+                    aria-controls="navMenu"
+                    aria-expanded="false"
+                    aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navMenu">
+                    <ul class="navbar-nav ms-auto gap-xl-1">
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="signup.html">Member Sign Up</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="products.html">Product Management</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="cart.html">Shopping Cart</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="finalization.html">Finalize Order</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="billing.html">Billing</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" aria-current="page" href="returns.html">Returns</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="approval.html">Review Returns</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+        <main class="container py-5">
+            <section class="portal-card checkout-card">
+                <span class="eyebrow">Student Club Portal</span>
+                <h1>Product Returns</h1>
+                <p class="text-soft">Search for a product and enter the information needed to request a return.</p>
+                <h2>Find Product</h2>
+                <label class="form-label" for="returnSearch">Search Product</label>
+                <div class="input-group mb-3">
+                    <input id="returnSearch" class="form-control" placeholder="Try SC002 or hoodie">
+                    <button id="returnSearchBtn" class="btn btn-primary" type="button">Search</button>
+                </div>
+                <div id="returnSearchResults" class="mb-3"></div>
+                <h2>Product to Return</h2>
+                <div id="selectedProduct" class="order-summary mb-3">No product selected.</div>
+                <form id="returnForm">
+                    <div class="mb-3">
+                        <label class="form-label" for="returnProductName">Product Name</label>
+                        <input class="form-control" id="returnProductName" type="text" readonly>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="returnProductPrice">Price</label>
+                        <input class="form-control" id="returnProductPrice" type="text" readonly>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="returnReason">Reason for Return</label>
+                        <select class="form-select" id="returnReason" required>
+                            <option value="">Select an option</option>
+                            <option value="Wrong size">Wrong size</option>
+                            <option value="Damaged item">Damaged item</option>
+                            <option value="Wrong item">Wrong item</option>
+                            <option value="Not satisfied">Not satisfied</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="productCondition">Product Condition</label>
+                        <select class="form-select" id="productCondition" required>
+                            <option value="">Select an option</option>
+                            <option value="Unopened">Unopened</option>
+                            <option value="Opened">Opened</option>
+                            <option value="Used">Used</option>
+                            <option value="Damaged">Damaged</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="returnDetails">Additional Return Details</label>
+                        <textarea class="form-control" id="returnDetails" rows="3" maxlength="1000"></textarea>
+                    </div>
+                    <button class="btn btn-primary" type="submit">Submit Return Request</button>
+                </form>
+                <div id="returnMessage" class="alert d-none" role="status" aria-live="polite"></div>
+            </section>
+        </main>
+        <footer class="site-footer">Student Club Portal • Group 3</footer>
+        <script src="vendor/jquery.min.js"></script>
+        <script src="vendor/bootstrap.bundle.min.js"></script>
+        <script src="js/shared.js"></script>
+        <script src="js/returns.js"></script>
+    </body>
+</html>

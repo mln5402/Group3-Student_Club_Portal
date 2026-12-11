@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Shopping Cart | Student Club Portal</title>
+        <link href="vendor/bootstrap.min.css" rel="stylesheet">
+        <link href="styles.css" rel="stylesheet">
+    </head>
+    <body>
+        <nav class="navbar navbar-expand-xl navbar-dark portal-nav">
+            <div class="container">
+                <a class="navbar-brand fw-bold" href="index.html">Student <span>Club Portal</span></a>
+                <button
+                    class="navbar-toggler"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#navMenu"
+                    aria-controls="navMenu"
+                    aria-expanded="false"
+                    aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navMenu">
+                    <ul class="navbar-nav ms-auto gap-xl-1">
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="signup.html">Member Sign Up</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="products.html">Product Management</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" aria-current="page" href="cart.html">Shopping Cart</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="finalization.html">Finalize Order</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="billing.html">Billing</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="returns.html">Returns</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="approval.html">Review Returns</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+        <main class="container py-5">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">Club merchandise</span>
+                    <h1>Shopping Cart</h1>
+                    <p class="text-soft mb-0">Search the JSON product collection, add items, change quantities, and save items to the database.</p>
+                </div>
+            </div>
+            <section class="portal-card mb-4">
+                <h2 class="h4 mb-3">Find Products</h2>
+                <label for="cartSearch" class="form-label">Search Products</label>
+                <div class="input-group mb-3">
+                    <input id="cartSearch" class="form-control" placeholder="Try hoodie, SC001, or accessories">
+                    <button id="cartSearchBtn" class="btn btn-primary" type="button">Search</button>
+                </div>
+                <p class="small text-soft" id="resultCount" aria-live="polite"></p>
+                <div id="searchResults" class="row g-3"></div>
+            </section>
+            <section class="portal-card">
+                <h2 class="h4 mb-3">Your Cart</h2>
+                <div class="table-responsive">
+                    <table class="table portal-table align-middle">
+                        <thead>
+                            <tr>
+                                <th>Product ID</th>
+                                <th>Description</th>
+                                <th>Category</th>
+                                <th>Unit</th>
+                                <th>Price</th>
+                                <th>Quantity</th>
+                                <th>Subtotal</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="cartTableBody"></tbody>
+                    </table>
+                </div>
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mt-3">
+                    <h3 class="h4 m-0">Cart Total: <span id="cartTotal">$0.00</span></h3>
+                    <button id="sendCartBtn" type="button" class="btn btn-primary">Save Cart (AJAX)</button>
+                    <a class="btn btn-primary" href="finalization.html">Continue to Finalize Order</a>
+                </div>
+                <p class="small text-soft mt-3 mb-0">No actual purchases or payments are processed.</p>
+                <div id="ajaxMessage" class="alert d-none" role="status" aria-live="polite"></div>
+            </section>
+        </main>
+        <footer class="site-footer">Student Club Portal • Group 3</footer>
+        <script src="vendor/jquery.min.js"></script>
+        <script src="vendor/bootstrap.bundle.min.js"></script>
+        <script src="js/shared.js"></script>
+        <script src="js/cart.js"></script>
+    </body>
+</html>

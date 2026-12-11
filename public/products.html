@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Product Management | Student Club Portal</title>
+        <link href="vendor/bootstrap.min.css" rel="stylesheet">
+        <link href="styles.css" rel="stylesheet">
+    </head>
+    <body>
+        <nav class="navbar navbar-expand-xl navbar-dark portal-nav">
+            <div class="container">
+                <a class="navbar-brand fw-bold" href="index.html">Student <span>Club Portal</span></a>
+                <button
+                    class="navbar-toggler"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#navMenu"
+                    aria-controls="navMenu"
+                    aria-expanded="false"
+                    aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navMenu">
+                    <ul class="navbar-nav ms-auto gap-xl-1">
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="signup.html">Member Sign Up</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" aria-current="page" href="products.html">Product Management</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="cart.html">Shopping Cart</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="finalization.html">Finalize Order</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="billing.html">Billing</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="returns.html">Returns</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="approval.html">Review Returns</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+        <main class="container py-5">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">Store administration</span>
+                    <h1>Club Store Product Management</h1>
+                    <p class="text-soft mb-0">Create, update, delete, search, and export club products.</p>
+                </div>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-5">
+                    <section class="portal-card">
+                        <h2 class="h4 mb-4">Add or Update Product</h2>
+                        <form id="productForm" novalidate>
+                            <div class="mb-3">
+                                <label for="productId" class="form-label">Product ID *</label>
+                                <input id="productId" class="form-control" required placeholder="e.g., SC004" maxlength="20">
+                            </div>
+                            <div class="mb-3">
+                                <label for="description" class="form-label">Description *</label>
+                                <input
+                                    id="description"
+                                    class="form-control"
+                                    required
+                                    maxlength="100"
+                                    placeholder="e.g., Club Baseball Cap">
+                            </div>
+                            <div class="row g-3 mb-3">
+                                <div class="col-sm-6">
+                                    <label for="category" class="form-label">Category *</label>
+                                    <input id="category" class="form-control" required maxlength="60" placeholder="e.g., Apparel">
+                                </div>
+                                <div class="col-sm-6">
+                                    <label for="unit" class="form-label">Unit of Measure *</label>
+                                    <input id="unit" class="form-control" required maxlength="30" value="Each">
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="price" class="form-label">Price (USD) *</label>
+                                <input
+                                    id="price"
+                                    class="form-control"
+                                    type="number"
+                                    min="0.01"
+                                    step="0.01"
+                                    required
+                                    placeholder="15.00">
+                            </div>
+                            <div class="mb-4">
+                                <label for="additionalInfo" class="form-label">Additional Information</label>
+                                <textarea
+                                    id="additionalInfo"
+                                    class="form-control"
+                                    rows="2"
+                                    maxlength="250"
+                                    placeholder="Colors, sizes, or other details"></textarea>
+                            </div>
+                            <div class="d-flex gap-2 flex-wrap">
+                                <button type="submit" class="btn btn-primary" id="saveProduct">Add Product</button>
+                                <button type="button" class="btn btn-outline-light" id="resetProduct">Clear Form</button>
+                            </div>
+                        </form>
+                        <div id="productMessage" class="alert d-none" role="status" aria-live="polite"></div>
+                    </section>
+                </div>
+                <div class="col-lg-7">
+                    <section class="portal-card">
+                        <div class="section-heading compact">
+                            <h2 class="h4 mb-0">Search Products</h2>
+                            <button id="exportProducts" class="btn btn-sm btn-outline-light" type="button">Download JSON</button>
+                        </div>
+                        <div class="input-group mb-3">
+                            <input
+                                id="searchId"
+                                class="form-control"
+                                placeholder="Search ID, description, category..."
+                                aria-label="Search products">
+                            <button id="searchBtn" class="btn btn-primary" type="button">Search</button>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table portal-table align-middle">
+                                <thead>
+                                    <tr>
+                                        <th>Product ID</th>
+                                        <th>Description</th>
+                                        <th>Category</th>
+                                        <th>Unit</th>
+                                        <th>Price</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="productTableBody"></tbody>
+                            </table>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </main>
+        <footer class="site-footer">Student Club Portal • Group 3</footer>
+        <script src="vendor/jquery.min.js"></script>
+        <script src="vendor/bootstrap.bundle.min.js"></script>
+        <script src="js/shared.js"></script>
+        <script src="js/products.js"></script>
+    </body>
+</html>

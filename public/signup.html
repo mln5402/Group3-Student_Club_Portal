@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Member Sign Up | Student Club Portal</title>
+        <link href="vendor/bootstrap.min.css" rel="stylesheet">
+        <link href="styles.css" rel="stylesheet">
+    </head>
+    <body>
+        <nav class="navbar navbar-expand-xl navbar-dark portal-nav">
+            <div class="container">
+                <a class="navbar-brand fw-bold" href="index.html">Student <span>Club Portal</span></a>
+                <button
+                    class="navbar-toggler"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#navMenu"
+                    aria-controls="navMenu"
+                    aria-expanded="false"
+                    aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navMenu">
+                    <ul class="navbar-nav ms-auto gap-xl-1">
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" aria-current="page" href="signup.html">Member Sign Up</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="products.html">Product Management</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="cart.html">Shopping Cart</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="finalization.html">Finalize Order</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="billing.html">Billing</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="returns.html">Returns</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="approval.html">Review Returns</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+        <main class="container py-5">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">Member management</span>
+                    <h1>Student Club Member Sign Up</h1>
+                    <p class="text-soft mb-0">Add, edit, or remove members. Required fields are marked *.</p>
+                </div>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-5">
+                    <section class="portal-card">
+                        <h2 class="h4 mb-4">Member Information</h2>
+                        <form id="signupForm" novalidate>
+                            <div class="mb-3">
+                                <label for="fullName" class="form-label">Full Name *</label>
+                                <input
+                                    id="fullName"
+                                    class="form-control"
+                                    type="text"
+                                    maxlength="80"
+                                    required
+                                    placeholder="e.g., Alex Smith">
+                            </div>
+                            <div class="mb-3">
+                                <label for="email" class="form-label">Email Address *</label>
+                                <input
+                                    id="email"
+                                    class="form-control"
+                                    type="email"
+                                    maxlength="120"
+                                    required
+                                    placeholder="alex@school.edu">
+                            </div>
+                            <div class="row g-3 mb-3">
+                                <div class="col-sm-6">
+                                    <label for="year" class="form-label">Age / Year / Grade *</label>
+                                    <input
+                                        id="year"
+                                        class="form-control"
+                                        type="text"
+                                        maxlength="30"
+                                        required
+                                        placeholder="e.g., Sophomore">
+                                </div>
+                                <div class="col-sm-6">
+                                    <label for="phone" class="form-label">Phone (optional)</label>
+                                    <input id="phone" class="form-control" type="tel" maxlength="24" placeholder="555-123-4567">
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="affiliation" class="form-label">Address / Affiliation *</label>
+                                <input
+                                    id="affiliation"
+                                    class="form-control"
+                                    type="text"
+                                    maxlength="120"
+                                    required
+                                    placeholder="e.g., Penn State">
+                            </div>
+                            <div class="mb-4">
+                                <label for="club" class="form-label">Club (optional)</label>
+                                <select id="club" class="form-select">
+                                    <option value="">No club selected</option>
+                                    <option>Cybersecurity Club</option>
+                                    <option>Intramural Sports</option>
+                                    <option>Community Service</option>
+                                </select>
+                            </div>
+                            <div class="d-flex flex-wrap gap-2">
+                                <button class="btn btn-primary" id="memberSubmit" type="submit">Sign Up</button>
+                                <button class="btn btn-outline-light" type="button" id="clearMember">Clear Form</button>
+                            </div>
+                        </form>
+                        <div id="memberMessage" class="alert d-none" role="status" aria-live="polite"></div>
+                    </section>
+                </div>
+                <div class="col-lg-7">
+                    <section class="portal-card">
+                        <div class="section-heading compact">
+                            <h2 class="h4 mb-0">Registered Club Members</h2>
+                            <button id="exportMembers" class="btn btn-sm btn-outline-light" type="button">Download JSON</button>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table portal-table align-middle">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Email</th>
+                                        <th>Age/Year</th>
+                                        <th>Address/Affiliation</th>
+                                        <th>Phone</th>
+                                        <th>Club</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="membersTableBody"></tbody>
+                            </table>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </main>
+        <footer class="site-footer">Student Club Portal • Group 3</footer>
+        <script src="vendor/jquery.min.js"></script>
+        <script src="vendor/bootstrap.bundle.min.js"></script>
+        <script src="js/shared.js"></script>
+        <script src="js/signup.js"></script>
+    </body>
+</html>
